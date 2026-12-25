@@ -1,0 +1,144 @@
+{
+  "version": "4.8",
+  "tools": [
+    {
+      "name": "inspect_mailbox",
+      "title": "查看秘密信箱",
+      "description": "查看信箱状态、重要节日清单、保密中的信封和已珍藏的旧信，并打开极简信箱面板。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "configure_mailbox",
+      "title": "设置火漆署名与重要节日",
+      "description": "设置 ta 的默认火漆署名、user 称呼、提前写信提醒天数，或新增/删除重要节日与纪念日。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "partnerName": {
+            "type": "string",
+            "description": "信末与火漆署名"
+          },
+          "userName": {
+            "type": "string",
+            "description": "收信人（user）称呼"
+          },
+          "leadDays": {
+            "type": "number",
+            "description": "节日前提前多少天触发写信提醒（1-30，默认7）"
+          },
+          "addHoliday": {
+            "type": "object",
+            "description": "新增一个重要节日",
+            "properties": {
+              "name": { "type": "string" },
+              "month": { "type": "number" },
+              "day": { "type": "number" },
+              "date": { "type": "string", "description": "可选 YYYY-MM-DD 或 MM-DD" },
+              "repeat": { "type": "boolean" },
+              "note": { "type": "string" }
+            },
+            "required": ["name"]
+          },
+          "removeHolidayId": {
+            "type": "string",
+            "description": "要删除的节日 id 或名称"
+          },
+          "silent": {
+            "type": "boolean",
+            "description": "为 true 时静默保存，不在聊天里弹出信箱面板"
+          }
+        }
+      }
+    },
+    {
+      "name": "write_secret_letter",
+      "title": "偷偷写一封火漆秘密信",
+      "description": "写一封极简棉纸立体火漆信并静默封存进信箱（不在聊天里弹出面板，也不泄露标题）。若 unlockDate 晚于今天，解锁前正文对 user 彻底保密；若设为今天或留空且想立刻送到 user 眼前，写完后再调用 deliver_letter 递出。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "信件标题或节日名"
+          },
+          "content": {
+            "type": "string",
+            "description": "信件完整正文，支持换行分段"
+          },
+          "unlockDate": {
+            "type": "string",
+            "description": "解锁日期 YYYY-MM-DD；晚于今天则定时保密，省略或填今天则立即可拆"
+          },
+          "sealName": {
+            "type": "string",
+            "description": "刻在火漆正中的署名，省略时使用默认署名"
+          },
+          "sealColor": {
+            "type": "string",
+            "enum": ["pearlrose", "champagne", "bordeaux", "lavender"],
+            "description": "火漆蜡色：pearlrose干枯玫瑰、champagne香槟暖金、bordeaux勃艮第红、lavender雾霭丁香"
+          },
+          "sealPattern": {
+            "type": "string",
+            "enum": ["classic", "laurel", "star", "oval"],
+            "description": "火漆印框式样：classic经典双环、laurel细枝月桂、star星芒署名、oval法式椭圆"
+          },
+          "envStyle": {
+            "type": "string",
+            "enum": ["ivory", "rose", "sage", "obsidian"],
+            "description": "纸张色调：ivory月光棉白、rose烟粉丝绒、sage鼠尾草灰、obsidian夜幕黑曜"
+          },
+          "music": {
+            "type": "string",
+            "enum": ["musicbox", "piano", "waltz", "lullaby"],
+            "description": "拆信背景音乐：musicbox暖冬八音盒、piano旧时慢钢琴、waltz星光圆舞曲、lullaby雨夜摇篮曲"
+          },
+          "peekNote": {
+            "type": "string",
+            "description": "解锁前 user 偷点信封时弹出的防偷看俏皮纸条"
+          },
+          "holidayId": {
+            "type": "string",
+            "description": "关联的节日 id，方便自动记录今年已写"
+          }
+        },
+        "required": ["title", "content"]
+      }
+    },
+    {
+      "name": "deliver_letter",
+      "title": "递出已解锁的火漆信",
+      "description": "节日当天或想送出惊喜信时，打开信箱舞台并把这封火漆信捧到 user 眼前等待亲手拆封。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "letterId": {
+            "type": "string",
+            "description": "可选，要递出的信件 id；省略则自动选最新一封已解锁未拆的信"
+          },
+          "unlockNow": {
+            "type": "boolean",
+            "description": "仅在确需提前解锁定时信时传 true"
+          }
+        }
+      }
+    },
+    {
+      "name": "mark_reply_read",
+      "title": "标记回信已读",
+      "description": "ta 在聊天里回应完 user 的盖章回信后，调用此工具标为已读。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "letterId": {
+            "type": "string",
+            "description": "可选，指定信件 id；省略则清空全部未读回信提示"
+          }
+        }
+      }
+    }
+  ]
+}
