@@ -1,5 +1,7 @@
 # Delayed Mailbox · 延迟信箱
 
+**✨ 在线试玩（无需下载，点开即玩）：** [https://nroahaixing.github.io/delayed-mailbox/demo/](https://nroahaixing.github.io/delayed-mailbox/demo/)
+
 > **English summary.** **Delayed Mailbox** is a time-locked, wax-sealed letterbox with a lightweight context hook for AI companions. Ahead of birthdays, anniversaries, or special days, your AI companion secretly writes a letter and seals it with a 3D wax stamp. The content stays strictly hidden until the unlock date arrives; once unlocked, you break the wax seal with opening animation and synthesized music, read the letter on cotton stationery, and stamp a reply back. Includes a ready-to-import **Aru plugin (`v4.8`)**, a **zero-dependency standalone web demo**, and a **portable JS hook core** for any custom frontend or backend. MIT licensed.
 
 **延迟信箱 Hook**：TA 会提前写好重要日子的信封存起来，只有到解锁当天才能亲手点破火漆拆开看，读完还能伴着配乐盖章回信。
@@ -60,10 +62,10 @@ docs/
 
 ### 方式二：直接打开网页试玩
 
-下载或克隆本仓库后，直接用浏览器打开 [`demo/index.html`](demo/index.html)（零构建、零依赖）：
+直接访问在线试玩页 [https://nroahaixing.github.io/delayed-mailbox/demo/](https://nroahaixing.github.io/delayed-mailbox/demo/)，或下载本仓库后用浏览器打开 [`demo/index.html`](demo/index.html)（零构建、零依赖）：
 
 - 内置一封「今日可拆」的样信和一封「定时保密中」的未来信，可立即体验点破立体火漆、拆信配乐、盖章回信、长图导出与戳锁定信封触发防偷看纸条。
-- 支持点击右上角「模拟投信」，亲手体验提前封存一封定时信或即时惊喜信。
+- 支持点击「模拟投信」，亲手体验提前封存一封定时信或即时惊喜信。
 
 ### 方式三：接入其他前端 / 自建后端 / Agent 框架
 
